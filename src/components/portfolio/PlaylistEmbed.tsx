@@ -2,20 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Play, VolumeX } from "lucide-react";
 import posterImg from "@/assets/thumnail - Copy.jpeg";
 
-/**
- * The public playlist this block plays:
- * "Ibrahim Owolabi | Interviews and Media Appearances."
- *
- * It opens on the TVC News interview and then rolls on through the rest of the
- * playlist. Nothing is requested from YouTube until the block scrolls into view,
- * so the embed costs the initial page load nothing. Playback then starts on its
- * own — muted, because every browser blocks autoplay with sound. The "tap for
- * sound" pill drives the player over postMessage (hence `enablejsapi=1`); the
- * player's own controls stay available as well.
- *
- * Visitors with reduced motion are never autoplayed at — they get the poster and
- * the (un-animated) play button, and playback starts on click instead.
- */
 const PLAYLIST_ID = "PLQ4ui_CkOJTQ";
 /** The video the player opens on — drawn from the playlist above. */
 const VIDEO_ID = "EBmv8wpnQ8w";
